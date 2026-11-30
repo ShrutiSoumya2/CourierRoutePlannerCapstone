@@ -1,0 +1,22 @@
+test_known_distances_in_sample_city (__main__.TestDijkstra.test_known_distances_in_sample_city) ... ok
+test_matches_floyd_warshall_on_random_graph (__main__.TestDijkstra.test_matches_floyd_warshall_on_random_graph) ... ok
+test_shortcut_beats_direct_road (__main__.TestDijkstra.test_shortcut_beats_direct_road) ... ok
+test_unreachable_node (__main__.TestDijkstra.test_unreachable_node) ... ok
+test_dp_equals_bruteforce_on_random_inputs (__main__.TestKnapsack.test_dp_equals_bruteforce_on_random_inputs) ... ok
+test_hand_worked_example (__main__.TestKnapsack.test_hand_worked_example) ... ok
+test_never_exceeds_capacity_and_value_matches (__main__.TestKnapsack.test_never_exceeds_capacity_and_value_matches) ... ok
+test_nothing_fits (__main__.TestKnapsack.test_nothing_fits) ... ok
+test_every_parcel_delivered_exactly_once (__main__.TestPlanner.test_every_parcel_delivered_exactly_once) ... ok
+test_overweight_parcel_reported_not_looped_forever (__main__.TestPlanner.test_overweight_parcel_reported_not_looped_forever) ... ok
+test_route_starts_and_ends_at_depot (__main__.TestPlanner.test_route_starts_and_ends_at_depot) ... ok
+test_heuristics_never_beat_optimum_and_2opt_never_worse (__main__.TestRoute.test_heuristics_never_beat_optimum_and_2opt_never_worse) ... ok
+test_nearest_neighbour_is_valid_closed_tour (__main__.TestRoute.test_nearest_neighbour_is_valid_closed_tour) ... ok
+test_merge_sort_is_stable (__main__.TestSorting.test_merge_sort_is_stable) ... ok
+test_merge_sort_matches_python_sorted (__main__.TestSorting.test_merge_sort_matches_python_sorted) ... ok
+test_parcel_order_deadline_then_priority (__main__.TestSorting.test_parcel_order_deadline_then_priority) ... ok
+test_quick_sort_matches_python_sorted (__main__.TestSorting.test_quick_sort_matches_python_sorted) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.033s
+
+OK

@@ -1,0 +1,135 @@
+
+======================================================================
+PHASE 1 - PROBLEM SETUP
+======================================================================
+Van capacity : 45 kg
+Road graph   : 12 locations, 17 roads
+
+Road network (adjacency list):
+  Depot     -> Station(2 km), Market(4 km), Hospital(7 km)
+  Station   -> Depot(2 km), School(4 km), Library(6 km)
+  Market    -> Depot(4 km), Mall(3 km), School(2 km)
+  Hospital  -> Depot(7 km), Park(3 km), Library(4 km)
+  School    -> Station(4 km), Market(2 km), Park(5 km)
+  Library   -> Station(6 km), Hospital(4 km), College(3 km)
+  Mall      -> Market(3 km), Stadium(4 km), Airport(9 km)
+  Park      -> Hospital(3 km), School(5 km), Temple(2 km)
+  Stadium   -> Mall(4 km), Airport(5 km), Temple(6 km)
+  Airport   -> Mall(9 km), Stadium(5 km)
+  Temple    -> Park(2 km), Stadium(6 km), College(5 km)
+  College   -> Library(3 km), Temple(5 km)
+
+Parcels waiting at the depot (14), total weight 128 kg:
+  P1   -> Market      8 kg  deadline  3h  priority 5  value 71
+  P2   -> Mall       12 kg  deadline  6h  priority 3  value 48
+  P3   -> Hospital    5 kg  deadline  2h  priority 5  value 72
+  P4   -> School      9 kg  deadline  8h  priority 2  value 36
+  P5   -> Park       15 kg  deadline 12h  priority 4  value 52
+  P6   -> Airport    10 kg  deadline  5h  priority 4  value 59
+  P7   -> Library     7 kg  deadline 10h  priority 3  value 44
+  P8   -> Stadium    14 kg  deadline 24h  priority 1  value 10
+  P9   -> Temple      6 kg  deadline  9h  priority 2  value 35
+  P10  -> College    11 kg  deadline  4h  priority 4  value 60
+  P11  -> Station     4 kg  deadline  2h  priority 5  value 72
+  P12  -> Market      6 kg  deadline 15h  priority 2  value 29
+  P13  -> Mall       13 kg  deadline 18h  priority 1  value 16
+  P14  -> Hospital    8 kg  deadline  7h  priority 3  value 47
+
+======================================================================
+PHASE 2 - PARCEL PRIORITISATION (MERGE SORT)
+======================================================================
+Parcels sorted by earliest deadline, then highest priority:
+  P3   -> Hospital    5 kg  deadline  2h  priority 5  value 72
+  P11  -> Station     4 kg  deadline  2h  priority 5  value 72
+  P1   -> Market      8 kg  deadline  3h  priority 5  value 71
+  P10  -> College    11 kg  deadline  4h  priority 4  value 60
+  P6   -> Airport    10 kg  deadline  5h  priority 4  value 59
+  P2   -> Mall       12 kg  deadline  6h  priority 3  value 48
+  P14  -> Hospital    8 kg  deadline  7h  priority 3  value 47
+  P4   -> School      9 kg  deadline  8h  priority 2  value 36
+  P9   -> Temple      6 kg  deadline  9h  priority 2  value 35
+  P7   -> Library     7 kg  deadline 10h  priority 3  value 44
+  P5   -> Park       15 kg  deadline 12h  priority 4  value 52
+  P12  -> Market      6 kg  deadline 15h  priority 2  value 29
+  P13  -> Mall       13 kg  deadline 18h  priority 1  value 16
+  P8   -> Stadium    14 kg  deadline 24h  priority 1  value 10
+
+======================================================================
+PHASE 2 - BOX FILLING (0/1 KNAPSACK, DYNAMIC PROGRAMMING)
+======================================================================
+DP table excerpt: best value for the first i parcels at capacity c
+  parcels\cap     0    5   10   15   20   25   30   35   40   45
+        none      0    0    0    0    0    0    0    0    0    0
+          P3      0   72   72   72   72   72   72   72   72   72
+         P11      0   72  144  144  144  144  144  144  144  144
+          P1      0   72  144  144  215  215  215  215  215  215
+         P10      0   72  144  144  215  215  275  275  275  275
+          P6      0   72  144  144  215  215  275  275  334  334
+          P2      0   72  144  144  215  215  275  275  334  334
+         P14      0   72  144  144  215  262  275  321  334  334
+          P4      0   72  144  144  215  262  275  321  334  358
+          P9      0   72  144  179  215  262  275  321  334  369
+          P7      0   72  144  179  215  262  294  321  353  378
+          P5      0   72  144  179  215  262  294  321  353  378
+         P12      0   72  144  179  215  262  294  321  353  378
+         P13      0   72  144  179  215  262  294  321  353  378
+          P8      0   72  144  179  215  262  294  321  353  378
+
+Optimal value for trip 1 : 378
+Weight loaded            : 45 / 45 kg
+Selected parcels:
+  P3   -> Hospital    5 kg  deadline  2h  priority 5  value 72
+  P11  -> Station     4 kg  deadline  2h  priority 5  value 72
+  P1   -> Market      8 kg  deadline  3h  priority 5  value 71
+  P10  -> College    11 kg  deadline  4h  priority 4  value 60
+  P6   -> Airport    10 kg  deadline  5h  priority 4  value 59
+  P7   -> Library     7 kg  deadline 10h  priority 3  value 44
+Left for the next trip   : P2, P14, P4, P9, P5, P12, P13, P8
+
+Check: greedy value = 365, DP value = 378, brute-force (all 2^14 subsets) = 378
+
+======================================================================
+PHASE 3 - ROUTE MAKER (DIJKSTRA + NEAREST-NEIGHBOUR TSP)
+======================================================================
+Delivery stops for trip 1: Airport, College, Hospital, Library, Market, Station
+
+Shortest road distance between stops (km, from Dijkstra):
+               Depot  Airport  College Hospital  Library   Market  Station
+  Depot            0       16       11        7        8        4        2
+  Airport         16        0       16       16       19       12       18
+  College         11       16        0        7        3       14        9
+  Hospital         7       16        7        0        4       10        9
+  Library          8       19        3        4        0       12        6
+  Market           4       12       14       10       12        0        6
+  Station          2       18        9        9        6        6        0
+
+Final visiting order (nearest neighbour):
+  Depot -> Station -> Library -> College -> Hospital -> Market -> Airport -> Depot
+
+Leg-by-leg distance (shortest road distance from Dijkstra):
+  Depot     -> Station      2 km
+  Station   -> Library      6 km
+  Library   -> College      3 km
+  College   -> Hospital     7 km
+  Hospital  -> Market      10 km
+  Market    -> Airport     12 km
+  Airport   -> Depot       16 km
+  Total route length       56 km
+
+Actual roads driven     : Depot -> Station -> Library -> College -> Library -> Hospital -> Park -> School -> Market -> Mall -> Airport -> Mall -> Market -> Depot
+Loading order (load first -> load last):
+  P6(Airport), P1(Market), P3(Hospital), P10(College), P7(Library), P11(Station)
+
+Optimisation check: nearest-neighbour 56.0 km, after 2-opt 50.0 km, true optimum 50.0 km
+
+======================================================================
+FULL DAY PLAN - ALL PARCELS DELIVERED IN SEVERAL TRIPS
+======================================================================
+Trip 1: parcels [3, 11, 1, 10, 6, 7]  load 45/45 kg  value 378  distance 56.0 km
+        route: Depot -> Station -> Library -> College -> Hospital -> Market -> Airport -> Depot
+Trip 2: parcels [14, 4, 9, 5, 12]  load 44/45 kg  value 199  distance 25.0 km
+        route: Depot -> Market -> School -> Park -> Temple -> Hospital -> Depot
+Trip 3: parcels [2, 13, 8]  load 39/45 kg  value 74  distance 22.0 km
+        route: Depot -> Mall -> Stadium -> Depot
+
+Trips needed: 3   Total distance: 103.0 km
